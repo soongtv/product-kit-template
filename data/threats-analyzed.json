@@ -1,8 +1,8 @@
 [
   {
-    "id": "twitter-1796176522441-1",
+    "id": "twitter-1796280695040-1",
     "source": "Twitter Security",
-    "timestamp": "2026-12-02T01:55:22.441Z",
+    "timestamp": "2026-12-03T06:51:35.040Z",
     "title": "New ransomware campaign targeting cloud infrastructure",
     "description": "Security researchers have identified a new ransomware variant specifically designed to target cloud-based infrastructure. The campaign uses compromised CI/CD pipelines to deploy malicious code.",
     "severity": "high",
@@ -26,9 +26,9 @@
     "risk_score": 75
   },
   {
-    "id": "hn-1796176522441-1",
+    "id": "hn-1796280695040-1",
     "source": "HackerNews",
-    "timestamp": "2026-12-02T01:55:22.441Z",
+    "timestamp": "2026-12-03T06:51:35.040Z",
     "title": "Show HN: Open-source vulnerability scanner",
     "description": "New tool automatically scans dependencies for known vulnerabilities and suggests patches. Gaining traction in the security community.",
     "severity": "low",
@@ -52,722 +52,24 @@
     "risk_score": 25
   },
   {
-    "id": "gh-GHSA-wpwg-r92p-fjjh",
+    "id": "gh-GHSA-69f5-vpr5-rcv7",
     "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:45:20Z",
-    "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
-    "description": "### Summary\n\nNames are cut at the first NUL with `.replace(/\\0.*/, '')`. Without the `s` flag, `.` doesn't match `\\n`, `\\r`, U+2028 or U+2029. If one of these follows the NUL, only part of the name is removed, and the NUL remains. The GHSA-gvwx-54wh-qm9j fix (7.5.17, commit 7a635c2) added this regex for PAX values on the assumption that PAX lines can't contain line terminators. The same regex is also used for ustar names and for GNU long-name/long-link data.\n\n\n### Details\n\n| # | Location | Defau",
-    "severity": "high",
-    "cve_id": "CVE-2026-140234",
-    "ghsa_id": "GHSA-wpwg-r92p-fjjh",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140234.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-rgjp-p5j7-w36x",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:38:49Z",
-    "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
-    "description": "### Summary\nnode-tar parses POSIX pax extended headers by splitting the header body on every newline and validating each resulting line's length prefix, instead of consuming length-delimited records as the format specifies. A record whose value contains a newline (which occurs legitimately whenever an archived filename contains a newline) is mishandled two ways: the true record is dropped (the entry falls back to its truncated 100-byte header name), and any post-newline fragment that itself form",
-    "severity": "high",
-    "cve_id": "CVE-2026-140235",
-    "ghsa_id": "GHSA-rgjp-p5j7-w36x",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140235.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-qv2w-fc3h-pm27",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:38:09Z",
-    "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
-    "description": "### Summary\n\nThe GHSA-vmf3 fix (7.5.16, commit 21a8220) stopped `Header.decode` from applying extended-header values to non-file blocks. `ReadEntry`, however, still copies the PAX `size` onto meta entries (GNU long-name/long-link and PAX headers), and the parser uses that value to decide how many bytes belong to the meta entry. node-tar can therefore frame an archive differently from other tar implementations. Three related places in the same code take sizes or precedence from inconsistent sourc",
-    "severity": "high",
-    "cve_id": "CVE-2026-140236",
-    "ghsa_id": "GHSA-qv2w-fc3h-pm27",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140236.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-p96f-8xj2-g85p",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:33:14Z",
-    "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
-    "description": "### Summary\n\nA crafted tar archive containing consecutive PAX headers can make node-tar interpret a block inside a PAX metadata body as a real filesystem entry. Under default options, both `tar.list()` and `tar.extract()` expose the hidden entry, and extraction can truncate an existing file inside the destination directory.\n\nThe issue remains in `tar@7.5.22` and current commit `2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb`. It is a residual path around the PAX intermediary-entry fix released in `7.5",
-    "severity": "medium",
-    "cve_id": "CVE-2026-140237",
-    "ghsa_id": "GHSA-p96f-8xj2-g85p",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-140237.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-mpg7-vg3p-wc3m",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:26:18Z",
-    "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
-    "description": "### Summary\n\nnode-tar's PAX extended-header **record framing is not enforced by byte length**, so a newline embedded in any PAX value is reinterpreted on extraction as a record boundary. This lets an attacker forge arbitrary PAX records (`path`, `linkpath`, `size`, `uid`, ...) for an entry, overriding its real header-derived attributes. In the most damaging case this rewrites an entry's `path`, writing content to a location the archive's structure did not declare.\n\nThis is distinct from the alre",
-    "severity": "high",
-    "cve_id": "CVE-2026-140238",
-    "ghsa_id": "GHSA-mpg7-vg3p-wc3m",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140238.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-ffhw-4r4q-5cwv",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:25:07Z",
-    "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
-    "description": "## Summary\n\nA tar archive with a **Global Extended Header** (PAX type `g`) with a `linkpath` field injects that value into every entry returned by `tar.Parser` , including plain `File` and `Directory` entries, with **zero warnings under `strict: true`**. This happens because `header.js`'s `#slurp()` correctly excludes `linkpath` from global headers, but `read-entry.js`'s `#slurp()` does not apply the same filter. Any application that consumes `tar.Parser` or `tar.list()` directly and uses `entry",
-    "severity": "high",
-    "cve_id": "CVE-2026-140239",
-    "ghsa_id": "GHSA-ffhw-4r4q-5cwv",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140239.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-7c32-79xj-j3jp",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:23:10Z",
-    "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
-    "description": "### Summary\n\nThe GHSA-f5x3-32g6-xq36 fix bounded the depth (component count) of `entry.path` with `maxDepth`. The path-reservation code still computes every ancestor prefix of each reserved path, and its cost grows with the number of components multiplied by the path length. That bound doesn't apply to `linkpath`, nor to long components within the depth limit. Reservation state and some caches are also never released for the life of an extraction.\n\n\n### Details\n\n| # | Issue | Location | Default ",
-    "severity": "high",
-    "cve_id": "CVE-2026-140240",
-    "ghsa_id": "GHSA-7c32-79xj-j3jp",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140240.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-72fp-85cc-g945",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:15:55Z",
-    "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
-    "description": "### Summary\nAn unauthenticated remote-input denial of service allows a four-byte file to crash any process that lists or extracts it with node-tar's asynchronous file API, on any Node runtime without native zlib zstd support (Node 18.x, 20.x, 21.x, 22.0-22.14, 23.0-23.7, all of which satisfy the package's declared `engines: node >= 18`). node-tar's default-enabled compression sniffing detects the zstd magic (`28 b5 2f fd`) and constructs `new ZstdDecompress({})` with no error handling. On a runt",
-    "severity": "high",
-    "cve_id": "CVE-2026-140241",
-    "ghsa_id": "GHSA-72fp-85cc-g945",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140241.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-ph3c-p786-j4rp",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:14:32Z",
-    "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
-    "description": "## Summary\n\n`tar` (node-tar) does not validate that a numeric `size` value supplied through a PAX extended header (typeflag `x`) is finite before it is applied to the following archive entry. A PAX record such as `17 size=Infinity\\n` is coerced to the JavaScript number `Infinity` and accepted, because the only guard on the value is a `>= 0` check and `Infinity >= 0` is true. The non-finite size then propagates into the entry-body state machine and, when the entry is re-packed, into numeric heade",
-    "severity": "high",
-    "cve_id": "CVE-2026-140242",
-    "ghsa_id": "GHSA-ph3c-p786-j4rp",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140242.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-mhqm-9wj8-w7r4",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:10:55Z",
-    "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
-    "description": "### Summary\n\nnode-tar checks that a symlink's target stays inside `cwd`, but the check is lexical. It runs `path.resolve(dirname, linkpath)`, which collapses `..` without following symlinks. Entry 1 `s1 -> .` is accepted because its target is cwd. Entry 2 `s2 -> s1/../secret.txt` resolves lexically to `<cwd>/secret.txt` and is accepted too. On disk the kernel resolves `s1` to cwd first and then applies `..`, so `s2` points to `<cwd>/../secret.txt`, outside the extraction root. Repeating `s1/` cl",
-    "severity": "high",
-    "cve_id": "CVE-2026-140244",
-    "ghsa_id": "GHSA-mhqm-9wj8-w7r4",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140244.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-jmj2-9c5q-vw73",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:09:38Z",
-    "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
-    "description": "### Summary\n\nA relative symlink linkpath is validated against path.posix.dirname(entry.path) but created at path.resolve(cwd, entry.path). An entry named 'x/.' shifts the check's base one level shallower, so one '..' is absorbed by the check and the link still escapes the extraction directory, with default options and no warning. Regression in 7.5.5-7.5.22 (introduced by the #450 fix).\n\n### Details\n\n### Mechanism\n\n`[STRIPABSOLUTEPATH]` resolves a relative `linkpath` against `path.posix.dirname(e",
-    "severity": "high",
-    "cve_id": "CVE-2026-140245",
-    "ghsa_id": "GHSA-jmj2-9c5q-vw73",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140245.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-hqgx-p3r3-2cfg",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:09:07Z",
-    "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
-    "description": "### Summary\n\nOn a non-Windows host, extracting a crafted tar with default options makes node-tar (<= 7.5.22, current latest) create a SymbolicLink whose target resolves OUTSIDE the extraction directory, breaking the documented guarantee that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder\". This allows arbitrary file read / extraction-containment escape (CWE-22 / CWE-59). \nConfirmed end-to-end on tar@7.5.22 with default tar.x() (async and sync)",
-    "severity": "high",
-    "cve_id": "CVE-2026-140246",
-    "ghsa_id": "GHSA-hqgx-p3r3-2cfg",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140246.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-gvrf-jx37-rjv5",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T01:01:59Z",
-    "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
-    "description": "## Summary\nWith default options, `tar.x()` / `Unpack` / `UnpackSync` can be made to create `SymbolicLink` entries whose targets resolve outside the extraction directory, although the README states that \"`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction folder\". The trick is a `..` segment that follows a symlink created earlier by the same archive:\n\n    l1      SymbolicLink -> .\n    esc     SymbolicLink -> l1/../outside.txt   (lexically \"outside.txt\",",
-    "severity": "high",
-    "cve_id": "CVE-2026-140247",
-    "ghsa_id": "GHSA-gvrf-jx37-rjv5",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140247.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-6wwr-g865-f46r",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T00:58:18Z",
-    "title": "node-tar: Nested symlink target can escape node-tar extraction root",
-    "description": "## Summary\n\nWith default `preservePaths: false`, `tar` 7.5.22 can extract a symbolic link whose effective target is outside the extraction directory. A crafted archive first creates one in-root symlink and then a second symlink whose target contains that symlink followed by `..`. The containment check simplifies the target lexically before checking filesystem symlinks, but the stored target is resolved by the OS through the first symlink. A later consumer following the extracted link can access ",
-    "severity": "high",
-    "cve_id": "CVE-2026-140248",
-    "ghsa_id": "GHSA-6wwr-g865-f46r",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140248.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-4pf9-5fpx-xmr6",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T00:57:44Z",
-    "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
-    "description": "### Summary\n\nSummary\nWith default options, tar.x() in tar 7.5.5 through 7.5.23 (the latest release) creates a symbolic link that points outside the extraction directory, and raises no warning. The archive needs only a directory and two symlinks. This breaks the README's listed protection that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder.\"\n\nThis is not the TOCTOU case (no one but tar touches the extraction folder) and not an old version: it r",
-    "severity": "high",
-    "cve_id": "CVE-2026-140249",
-    "ghsa_id": "GHSA-4pf9-5fpx-xmr6",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140249.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-3wwj-8j6r-q339",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T00:54:08Z",
-    "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
-    "description": "### Summary\n\nWith default options, `tar.x()` in `tar@7.5.22` (and every release since 7.5.5) extracts a symbolic link that resolves outside the extraction directory when the link target passes through another symlink from the same archive and then uses `..` — for example `sub/up -> ..` followed by `esc -> sub/up/..`. Both symlink-target checks collapse `..` lexically before considering symlinks, so the intermediate symlink is never seen, while the kernel resolves it before applying `..`. With en",
-    "severity": "high",
-    "cve_id": "CVE-2026-140250",
-    "ghsa_id": "GHSA-3wwj-8j6r-q339",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140250.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-98v3-7xjr-fg83",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T00:50:20Z",
-    "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
-    "description": "### Summary\nAn unauthenticated remote-input denial of service allows a crafted tar archive of about 1.5 KB to permanently and silently hang node-tar's default asynchronous extraction. When a `Link` or `SymbolicLink` entry has a `linkpath` that is an ancestor (or descendant) directory of the entry's own `path`, the internal path-reservation queue enters an unsatisfiable state. The promise returned by `tar.x()` / `tar.extract()` never resolves or rejects, the stream never emits `end` / `finish` / ",
-    "severity": "high",
-    "cve_id": "CVE-2026-140251",
-    "ghsa_id": "GHSA-98v3-7xjr-fg83",
-    "affected_packages": [
-      "tar"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-140251.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "high"
-    },
-    "risk_score": 75
-  },
-  {
-    "id": "gh-GHSA-pj28-6c95-2682",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T00:48:17Z",
-    "title": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler",
-    "description": "## Summary\n\n[Bootstrap](https://github.com/twbs/bootstrap)'s new Toggler plugin (Bootstrap 6) rejects only the attribute name `id` and then calls `setAttribute(attribute, value)` for any other attribute named by `data-bs-attribute`, with the value taken from `data-bs-value`.\nAn application that renders sanitized untrusted HTML keeps `data-bs-*` attributes, because DOMPurify preserves `data-*` in its default configuration, so a button carrying `data-bs-toggle=\"toggler\" data-bs-attribute=\"onclick\"",
-    "severity": "medium",
-    "cve_id": "CVE-2026-141468",
-    "ghsa_id": "GHSA-pj28-6c95-2682",
-    "affected_packages": [
-      "bootstrap"
-    ],
-    "cwes": [
-      null,
-      null
-    ],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-141468.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-r986-585c-cpfx",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-02T00:31:35Z",
-    "title": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "timestamp": "2026-12-03T06:30:40Z",
+    "title": "The Participants Database WordPress plugin through 2.7.8.5 does not adequately sanitise and...",
+    "description": "The Participants Database WordPress plugin through 2.7.8.5 does not adequately sanitise and escape a parameter used to build a SQL query in its Manage Fields group-reorder action, allowing users with the Participants Database WordPress plugin through 2.7.8.5's administrator-level access to perform SQL injection attacks reaching data outside the Participants Database WordPress plugin through 2.7.8.5's own tables.",
     "severity": "unknown",
-    "cve_id": "CVE-2026-134231",
-    "ghsa_id": "GHSA-r986-585c-cpfx",
+    "cve_id": "CVE-2026-96908",
+    "ghsa_id": "GHSA-69f5-vpr5-rcv7",
     "affected_packages": [],
     "cwes": [],
     "references": [
       null,
+      null,
       null
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-134231.",
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-96908.",
       "affected_industries": [
         "Technology",
         "General"
@@ -782,14 +84,14 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-6jh5-7v9j-hj9x",
+    "id": "gh-GHSA-mc77-f367-c563",
     "source": "GitHub Security",
-    "timestamp": "2026-12-02T00:31:35Z",
-    "title": "A symbolic link following vulnerability in the ctrmgr container manager of Semtech AirLink OS ...",
-    "description": "A symbolic link following vulnerability in the ctrmgr container manager of Semtech AirLink OS (AOS) versions 5.0.0 and later but before 6.1.39 allows an authenticated administrator to create or replace files as root on the /mnt/user partition, outside the container's assigned volume.  Exploitation requires two sequential volume archive uploads; the first plants a symbolic link that the second follows.  This can be used to gain root access on the device.  The issue is fixed in AOS 6.2.0 and backp",
+    "timestamp": "2026-12-03T06:30:40Z",
+    "title": "The LearnPress – WordPress LMS Plugin for Create and Sell Online Courses plugin for WordPress is...",
+    "description": "The LearnPress – WordPress LMS Plugin for Create and Sell Online Courses plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 4.5.0 via deserialization of untrusted input . This makes it possible for authenticated attackers, with custom-level access and above, to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed o",
     "severity": "high",
-    "cve_id": "CVE-2026-137266",
-    "ghsa_id": "GHSA-6jh5-7v9j-hj9x",
+    "cve_id": "CVE-2026-133950",
+    "ghsa_id": "GHSA-mc77-f367-c563",
     "affected_packages": [],
     "cwes": [
       null
@@ -797,11 +99,18 @@
     "references": [
       null,
       null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
       null
     ],
     "ai_analysis": {
       "risk_score": 75,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-137266.",
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-133950.",
       "affected_industries": [
         "Technology",
         "General"
@@ -816,25 +125,31 @@
     "risk_score": 75
   },
   {
-    "id": "cve-CVE-2026-133461",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T01:16:48.973",
-    "title": "CVE-2026-133461 - AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificia",
-    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. Prior to 0.10.0, the OAuth authorize endpoint redirects to unvalidated error redirect targets. An attacker can craft a link on the platform's own domain that redirects a signed-in user to an attacker-controlled site, which can present a lookalike consent or sign-in page to harvest credentials. This issue is fixed in version 0.10.0.",
+    "id": "gh-GHSA-357x-79c5-4jgv",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:40Z",
+    "title": "A vulnerability was determined in Textpattern CMS up to 4.9.1. Affected by this vulnerability is...",
+    "description": "A vulnerability was determined in Textpattern CMS up to 4.9.1. Affected by this vulnerability is the function file_download of the file textpattern/vendors/Textpattern/Tag/Syntax/File.php of the component File Download Tag. Executing a manipulation of the argument sort can lead to sql injection. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. Upgrading to version 4.9.2 addresses this issue. It is suggested to upgrade the affected component.",
     "severity": "medium",
-    "cve_id": "CVE-2026-133461",
-    "cvss_score": null,
-    "affected_products": [],
+    "cve_id": "CVE-2026-142696",
+    "ghsa_id": "GHSA-357x-79c5-4jgv",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
     "references": [
-      "https://github.com/Significant-Gravitas/AutoGPT/commit/413807bf22fe5ab19ce24ee9b1dfc3e25159dce4",
-      "https://github.com/Significant-Gravitas/AutoGPT/pull/15057",
-      "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.10.0",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-r87r-9p73-r6v6",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-r87r-9p73-r6v6"
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-133461.",
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-142696.",
       "affected_industries": [
         "Technology",
         "General"
@@ -846,27 +161,33 @@
       ],
       "urgency": "medium"
     },
-    "risk_score": 60
+    "risk_score": 50
   },
   {
-    "id": "cve-CVE-2026-132271",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T01:16:48.807",
-    "title": "CVE-2026-132271 - AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificia",
-    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. Prior to 0.11.0, template rendering is not bounded in size or time. Any signed-up user who can reach a block that takes a format string, such as Fill Text Template or Agent Output, through POST /api/blocks/{id}/execute or the external API's block-execute route, can make the REST API process allocate without bound with one request of a few dozen bytes. This can stop the process from answering any request, including its health check. There is no data read or change impact. This issue is fixed in version 0.11.0.",
+    "id": "gh-GHSA-7m4m-6mv7-v388",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:40Z",
+    "title": "A vulnerability was detected in mage-ai Mage AI up to 0.9.81. The impacted element is the...",
+    "description": "A vulnerability was detected in mage-ai Mage AI up to 0.9.81. The impacted element is the function create of the file mage_ai/api/resources/ProjectResource.py of the component Project Creation API. The manipulation of the argument repo_path results in path traversal. The attack may be launched remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
     "severity": "medium",
-    "cve_id": "CVE-2026-132271",
-    "cvss_score": 6.5,
-    "affected_products": [],
+    "cve_id": "CVE-2026-142690",
+    "ghsa_id": "GHSA-7m4m-6mv7-v388",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
     "references": [
-      "https://github.com/Significant-Gravitas/AutoGPT/commit/1d9ee0ebc8d805140dce0fc501b4978cde7a95db",
-      "https://github.com/Significant-Gravitas/AutoGPT/pull/16493",
-      "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.11.0",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-f4f5-9hp8-cprw"
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-132271.",
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-142690.",
       "affected_industries": [
         "Technology",
         "General"
@@ -878,26 +199,27 @@
       ],
       "urgency": "medium"
     },
-    "risk_score": 60
+    "risk_score": 50
   },
   {
-    "id": "cve-CVE-2026-132260",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T01:16:48.647",
-    "title": "CVE-2026-132260 - AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificia",
-    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.4.2 before 0.11.0, the E2B code-execution blocks ExecuteCodeBlock, InstantiateCodeSandboxBlock, and ClaudeCodeBlock can leave sandboxes running on the operator's shared E2B credential for up to the sandbox's full timeout, while users are billed only for the block's run time. Any user with a positive credit balance can keep sandboxes running for up to 24 hours on a Pro plan for a flat 1 credit, and each run adds another sandbox. This issue is fixed in version 0.11.0.",
-    "severity": "medium",
-    "cve_id": "CVE-2026-132260",
-    "cvss_score": 6.5,
-    "affected_products": [],
+    "id": "gh-GHSA-r89x-f29r-j6x6",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:40Z",
+    "title": "The Participants Database WordPress plugin through 2.7.8.5 does not restrict which fields can be...",
+    "description": "The Participants Database WordPress plugin through 2.7.8.5 does not restrict which fields can be written through its public signup form, allowing unauthenticated users to update the values of any existing record, including protected moderation and internal audit fields, by matching an existing record's email address.",
+    "severity": "unknown",
+    "cve_id": "CVE-2026-96907",
+    "ghsa_id": "GHSA-r89x-f29r-j6x6",
+    "affected_packages": [],
+    "cwes": [],
     "references": [
-      "https://github.com/Significant-Gravitas/AutoGPT/commit/41b8eb61159814e16e9bfcf72e5241b3ccc37ca4",
-      "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.11.0",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-6jc8-g72m-gf95"
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-132260.",
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-96907.",
       "affected_industries": [
         "Technology",
         "General"
@@ -909,29 +231,34 @@
       ],
       "urgency": "medium"
     },
-    "risk_score": 60
+    "risk_score": 50
   },
   {
-    "id": "cve-CVE-2026-132256",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T01:16:48.497",
-    "title": "CVE-2026-132256 - AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificia",
-    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. Prior to 0.10.0, the format Jinja filter in TextFormatter accepts an unbounded width. An authenticated user who can author or run a workflow, or supply its input, can trigger a single synchronous multi-gigabyte allocation that exhausts the executor worker's memory and degrades or denies execution for other users. There is no confidentiality or integrity impact. This issue is fixed in version 0.10.0.",
+    "id": "gh-GHSA-8h98-vv52-3m75",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "A vulnerability was found in Textpattern CMS up to 4.9.1. Affected is the function doTxpValidate...",
+    "description": "A vulnerability was found in Textpattern CMS up to 4.9.1. Affected is the function doTxpValidate of the file textpattern/include/txp_auth.php. Performing a manipulation results in authentication bypass using alternate channel. The attack is possible to be carried out remotely. The exploit has been made public and could be used. Upgrading to version 4.9.2 is able to address this issue. The affected component should be upgraded.",
     "severity": "medium",
-    "cve_id": "CVE-2026-132256",
-    "cvss_score": 6.5,
-    "affected_products": [],
+    "cve_id": "CVE-2026-142695",
+    "ghsa_id": "GHSA-8h98-vv52-3m75",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
     "references": [
-      "https://github.com/Significant-Gravitas/AutoGPT/commit/0a1c060a39e8b54020be17ad717b8ee3622fe998",
-      "https://github.com/Significant-Gravitas/AutoGPT/pull/16241",
-      "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.10.0",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-5238-wm28-5fvf",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-ppw9-h7rv-gwq9",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-5238-wm28-5fvf"
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-132256.",
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-142695.",
       "affected_industries": [
         "Technology",
         "General"
@@ -943,26 +270,27 @@
       ],
       "urgency": "medium"
     },
-    "risk_score": 60
+    "risk_score": 50
   },
   {
-    "id": "cve-CVE-2026-132255",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T01:16:48.337",
-    "title": "CVE-2026-132255 - AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificia",
-    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.3.4 before 0.11.0, LLM and other dynamically priced blocks run without charge when a priced input is left at its schema default. An account with a credit balance of zero can make unlimited language-model, code-generation, and image-generation calls at the operator's expense while the platform records the usage at zero cost. This issue is fixed in version 0.11.0.",
-    "severity": "medium",
-    "cve_id": "CVE-2026-132255",
-    "cvss_score": 6.5,
-    "affected_products": [],
+    "id": "gh-GHSA-c7f7-rj97-p5xj",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "The Netgíró Payment Gateway for WooCommerce WordPress plugin through 5.1.3 does not verify the...",
+    "description": "The Netgíró Payment Gateway for WooCommerce WordPress plugin through 5.1.3 does not verify the authenticity of incoming payment notifications before updating order statuses, allowing unauthenticated attackers to force arbitrary orders into a failed state, and, on stores where the gateway secret is left at its empty default, to cancel orders or mark them as paid.",
+    "severity": "unknown",
+    "cve_id": "CVE-2026-103326",
+    "ghsa_id": "GHSA-c7f7-rj97-p5xj",
+    "affected_packages": [],
+    "cwes": [],
     "references": [
-      "https://github.com/Significant-Gravitas/AutoGPT/commit/af1d0731496e7ba9cf30abfc0b62d83412f01416",
-      "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.11.0",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-4jw5-mmcx-c2rr"
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-132255.",
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-103326.",
       "affected_industries": [
         "Technology",
         "General"
@@ -974,62 +302,30 @@
       ],
       "urgency": "medium"
     },
-    "risk_score": 60
+    "risk_score": 50
   },
   {
-    "id": "cve-CVE-2026-122093",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T01:16:48.210",
-    "title": "CVE-2026-122093 - Strong::Random versions through 0.96 for Perl allow every later rand output to be predicted from thr",
-    "description": "Strong::Random versions through 0.96 for Perl allow every later rand output to be predicted from three earlier ones.\n\nThe generator keeps its state in a single number. Each call multiplies the state by a factor derived from it, and the returned digits encode that factor, so three consecutive outputs determine the state however the generator was seeded. Outputs are also biased: the first digit after the decimal point is never zero, so rand(256) never returns 1 to 24.\n\nAn attacker who sees three consecutive outputs can predict the tokens, passwords or key bytes that the same object later issues to other users.",
-    "severity": "critical",
-    "cve_id": "CVE-2026-122093",
-    "cvss_score": 9.1,
-    "affected_products": [],
-    "references": [
-      "https://metacpan.org/release/TRUNAEV/Strong-Random-0.96/source/lib/Strong/Random.pm",
-      "http://www.openwall.com/lists/oss-security/2026/11/25/1",
-      "http://www.openwall.com/lists/oss-security/2026/11/26/2",
-      "http://www.openwall.com/lists/oss-security/2026/11/27/11",
-      "http://www.openwall.com/lists/oss-security/2026/11/27/3",
-      "http://www.openwall.com/lists/oss-security/2026/11/27/4",
-      "http://www.openwall.com/lists/oss-security/2026/11/27/5",
-      "http://www.openwall.com/lists/oss-security/2026/11/27/6",
-      "http://www.openwall.com/lists/oss-security/2026/11/27/7",
-      "http://www.openwall.com/lists/oss-security/2026/11/27/8"
-    ],
-    "ai_analysis": {
-      "risk_score": 100,
-      "impact_assessment": "Potential security vulnerability with critical severity. CVE: CVE-2026-122093.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "critical"
-    },
-    "risk_score": 100
-  },
-  {
-    "id": "cve-CVE-2026-16670",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:12.100",
-    "title": "CVE-2026-16670 - MCUboot's PSA-crypto ECDSA adapter parses the RFC 5480 DER signature with parse_signature_from_rfc54",
-    "description": "MCUboot's PSA-crypto ECDSA adapter parses the RFC 5480 DER signature with parse_signature_from_rfc5480_encoding() in boot/bootutil/include/bootutil/crypto/ecdsa.h, which takes no length argument. bootutil_ecdsa_verify() explicitly discards the signature length ((void)slen;) and the parser walks the encoding using length bytes read from the buffer itself (r_len = sig[3], then a derived s_len), with no check that those offsets stay within the supplied signature. Because this parsing runs before psa_verify_hash(), a malformed signature triggers the read whether or not the signature is valid.\n\nIn bootutil_img_validate() (boot/bootutil/src/image_validate.c:404) the ECDSA signature TLV is gated only by len > sizeof(buf), since EXPECTED_SIG_LEN() is the constant 1 for ECDSA; len is attacker-controlled in the range 0..128 and is copied into the 128-byte stack buffer buf. With a crafted r_len (e.g. sig[3] = 255) the parser's memcpy reads roughly 130+ bytes past the end of buf, an out-of-bounds read of adjacent stack memory. Reaching the signature case only requires a key TLV that matches a trusted public key (public material), so the path is effectively pre-authentication.\n\nThe defect is gated to the PSA crypto backend (MCUBOOT_USE_PSA_CRYPTO) with MCUBOOT_SIGN_EC256/MCUBOOT_SIGN_EC384 (and MCUBOOT_SIGN_EC384 always builds with PSA); the in-tree CC310, TinyCrypt, and mbedTLS adapters use different decoders and are not affected. This is not a signature bypass: the over-read bytes feed a verification that fails closed and are never returned to the attacker, so there is no information leak. The impact is bounded to a possible fault/denial-of-service on memory layouts where the read crosses an unmapped region; on typical flat-memory MCUs it reads adjacent RAM without faulting.\nThis vulnerability was reported independently twice: by NVIDIA Project Vanessa on 2026-06-22, and by Kai Phan (@kaimandalic) on 2026-07-19 as GHSA-r44p-8v6p-hqv4, which is closed as a duplicate of this advisory. Both original reports are reproduced in full below. The second report additionally observes that bootutil_ecdsa_parse_public_key() discards its end pointer ((void)end;, ecdsa.h:446). That observation is correct, but it is not part of this vulnerability and is not counted in the severity: the buffer it parses is bootutil_keys[key_id].key, the compiled-in trusted key store (image_ecdsa.c:54-55), so no attacker-controlled data reaches that parse. It is a robustness gap on the same code path and should be closed alongside the signature-parser fix. Note also that the second report's proof-of-concept models the signature buffer as an 8-byte heap allocation and therefore reports a heap overflow; in MCUboot the buffer is the 128-byte stack array buf, gated by len > sizeof(buf), so the real over-read is of adjacent stack memory.",
+    "id": "gh-GHSA-h67q-pxr8-gj89",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "SHIRASAGI provided by SHIRASAGI Project contains a server-side request forgery vulnerability. An...",
+    "description": "SHIRASAGI provided by SHIRASAGI Project contains a server-side request forgery vulnerability. An authenticated attacker may obtain information regarding internal networks accessible from the server running the product.",
     "severity": "medium",
-    "cve_id": "CVE-2026-16670",
-    "cvss_score": 4,
-    "affected_products": [],
+    "cve_id": "CVE-2026-137283",
+    "ghsa_id": "GHSA-h67q-pxr8-gj89",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
     "references": [
-      "https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-rgg7-2fx4-qpqg"
+      null,
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-16670.",
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-137283.",
       "affected_industries": [
         "Technology",
         "General"
@@ -1041,24 +337,70 @@
       ],
       "urgency": "medium"
     },
-    "risk_score": 60
+    "risk_score": 50
   },
   {
-    "id": "cve-CVE-2026-16669",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:11.970",
-    "title": "CVE-2026-16669 - MCUboot's Espressif port omits zeroization of two sensitive stack buffers in boot/espressif/hal/src/",
-    "description": "MCUboot's Espressif port omits zeroization of two sensitive stack buffers in boot/espressif/hal/src/flash_encrypt.c. In check_and_generate_encryption_keys(), the freshly generated XTS-AES flash-encryption key is held in the stack array keys[BLOCKS_NEEDED][32] (flash_encrypt.c:216), written to eFuse via esp_efuse_write_keys(), and the function returns (flash_encrypt.c:243) without scrubbing it. In esp_flash_encrypt_region(), the plaintext flash sector buffer buf (flash_encrypt.c:454) retains the last sector's cleartext at both the success and flash_failed returns. Neither path performs a memset/bzero/mbedtls_platform_zeroize, even though the same port already does bzero for key digests in boot/espressif/hal/src/secure_boot.c.\n\nThe affected code runs only on the Espressif port with CONFIG_SECURE_FLASH_ENC_ENABLED, and only during the one-time first-boot provisioning pass when flash encryption is not yet enabled (boot/espressif/main.c); on subsequent boots the buffers are never created. Recovering the residue requires an out-of-band stack/RAM-disclosure primitive — JTAG/debug halt, UART ROM download, a core/crash dump, or a warm-boot RAM scrape — captured during that single provisioning boot. Under the recommended CONFIG_SECURE_FLASH_ENCRYPTION_MODE_RELEASE plus secure boot, those channels are fused off and no exposure exists.\n\nThe practical impact is a low-severity, defense-in-depth hardening gap: a flash-encryption key (and last plaintext sector) may linger in bootloader stack memory. Because the eFuse key block is burned read+write-protected, the transient stack copy is the only readable copy, and only during one boot; in a development build where a disclosure channel is open, an attacker with that capability can usually already read the still-plaintext flash directly, so the marginal confidentiality gain is small. Confirming real-world recovery depends on a specific SoC/debug configuration not exercisable from source alone.",
+    "id": "gh-GHSA-63hv-h83w-2pqp",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 could allow a remote authenticated...",
+    "description": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 could allow a remote authenticated attacker to obtain sensitive information due to the exposure of detailed error messages.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-85020",
+    "ghsa_id": "GHSA-63hv-h83w-2pqp",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-85020.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 50
+  },
+  {
+    "id": "gh-GHSA-mw7m-x366-qv96",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "A vulnerability was identified in YunaiV ruoyi-vue-pro up to 2026.10. This vulnerability affects...",
+    "description": "A vulnerability was identified in YunaiV ruoyi-vue-pro up to 2026.10. This vulnerability affects the function deleteUser/deleteUserList/importUserList of the file AdminUserServiceImpl.java of the component yudao-module-system. Such manipulation leads to session expiration. It is possible to launch the attack remotely. The exploit is publicly available and might be used. Upgrading to version 2026.11 is able to resolve this issue. The name of the patch is e09a9c20663465970705c1ae44f7313491cfc24a. ",
     "severity": "low",
-    "cve_id": "CVE-2026-16669",
-    "cvss_score": 2,
-    "affected_products": [],
+    "cve_id": "CVE-2026-142687",
+    "ghsa_id": "GHSA-mw7m-x366-qv96",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
     "references": [
-      "https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-jwgx-96h6-4m8v"
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 35,
-      "impact_assessment": "Potential security vulnerability with low severity. CVE: CVE-2026-16669.",
+      "risk_score": 25,
+      "impact_assessment": "Potential security vulnerability with low severity. CVE: CVE-2026-142687.",
       "affected_industries": [
         "Technology",
         "General"
@@ -1070,24 +412,29 @@
       ],
       "urgency": "low"
     },
-    "risk_score": 35
+    "risk_score": 25
   },
   {
-    "id": "cve-CVE-2026-16667",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:11.790",
-    "title": "CVE-2026-16667 - The Cypress/PSoC6 flash-map backend in boot/cypress/cy_flash_pal/cy_flash_map.c guards every flash a",
-    "description": "The Cypress/PSoC6 flash-map backend in boot/cypress/cy_flash_pal/cy_flash_map.c guards every flash access with assert() against the wrong struct field. flash_area_read(), flash_area_write(), and flash_area_erase() check assert(off < fa->fa_off) and assert(off + len < fa->fa_off), comparing the area-relative off against the partition's absolute base address fa->fa_off instead of its length fa->fa_size. Because fa_off is a large absolute address, realistic out-of-partition offsets pass the check even in a debug build, and under NDEBUG the asserts are removed entirely. The access then proceeds as memcpy() (or a flash row op) at fa->fa_off + off with no enforcement.\n\nThe MCUboot core does not bound image-region offsets itself; it relies on flash_area_read() returning an error. During pre-authentication image validation, bootutil_img_hash() in boot/bootutil/src/bootutil_img_hash.c loops over ih_hdr_size + ih_img_size + ih_protect_tlv_size — all attacker-controlled header fields of the still-unverified update image — calling flash_area_read(), and the TLV iterator in boot/bootutil/src/tlv.c reads attacker-derived offsets the same way. An attacker who can stage a crafted image in the secondary/update slot (via OTA, DFU, or serial recovery, depending on the product) declares an oversized ih_img_size, causing reads far past the partition. A correct backend would reject these and fail validation cleanly; the Cypress backend does not.\n\nThe out-of-bounds access is in the source address of the copy — the destination buffer is correctly sized — so there is no memory corruption, no information disclosure to the attacker (the data is only folded into a hash that still fails the signature check), and no authentication bypass. The realistic impact is a bus fault or hang when the computed absolute address lands on an unmapped or peripheral region of the PSoC6 address map: the bootloader crashes instead of rejecting the bad image, an availability (denial-of-service) impact. The defect is specific to the Cypress/PSoC6 port; mainline Zephyr/sim/mynewt backends are unaffected. The identical broken guard in the write/erase primitives is a latent out-of-bounds-write gap, but no attacker-controlled out-of-bounds offset was found to reach those (serial-recovery uploads are bounded by the core), so the reachable memory-safety bug is the out-of-bounds read.",
+    "id": "gh-GHSA-q322-wr9p-8qjg",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 could allow a remote authenticated...",
+    "description": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 could allow a remote authenticated attacker to obtain sensitive information due to improper storage of credentials in cleartext.",
     "severity": "medium",
-    "cve_id": "CVE-2026-16667",
-    "cvss_score": 6.2,
-    "affected_products": [],
+    "cve_id": "CVE-2026-81206",
+    "ghsa_id": "GHSA-q322-wr9p-8qjg",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
     "references": [
-      "https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-hmjp-wh26-xc9h"
+      null,
+      null,
+      null
     ],
     "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-16667.",
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-81206.",
       "affected_industries": [
         "Technology",
         "General"
@@ -1099,158 +446,379 @@
       ],
       "urgency": "medium"
     },
-    "risk_score": 60
+    "risk_score": 50
   },
   {
-    "id": "cve-CVE-2026-16666",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:11.647",
-    "title": "CVE-2026-16666 - When MCUboot resumes an interrupted image swap it takes the number of bytes to move straight from th",
-    "description": "When MCUboot resumes an interrupted image swap it takes the number of bytes to move straight from the flash-resident status trailer. In boot_swap_image() (boot/bootutil/src/loader.c) the fresh-swap branch recomputes copy_size from the image headers and is bounded — swap_run() in boot/bootutil/src/swap_move.c carries an explicit \"not enough free space\" check (last_idx >= first_trailer_idx) — but that check runs only inside if (boot_status_is_reset(bs)). On the resume branch the code instead does boot_read_swap_size(fap, &bs->swap_size); copy_size = bs->swap_size; and passes the value to swap_run() with no re-derivation and no bound.\n\nswap_run() turns that byte count into a sector index by summing sector sizes until it reaches the count, with no ceiling on the real sector count: find_last_idx() in swap_move.c and swap_offset.c, and find_last_sector_idx() in swap_scratch.c, are all while (1) loops. The resulting index is fed to boot_img_sector_off() / boot_img_sector_size() (boot/bootutil/src/bootutil_priv.h), which index the fixed BOOT_MAX_IMG_SECTORS sectors[] arrays with no bounds check. Past num_sectors the loop reads zero-initialised — and past BOOT_MAX_IMG_SECTORS, adjacent-struct — entries; a sector size of 0 makes the loop never terminate, and a bogus computed offset is handed to boot_erase_region() / boot_copy_region() as an out-of-bounds flash erase or copy.\n\nMCUboot itself only ever writes a validated, slot-bounded swap_size (swap_misc.c, fixup_revert()), so reaching the defect requires writing the trailer from outside. Serial recovery provides exactly that: an upload writes attacker bytes contiguously from offset 0 of the primary slot (boot/boot_serial/src/boot_serial.c, via flash_area_id_from_multi_image_slot()), bounded only by img_size <= area_size, so it controls the whole trailer — magic, swap_info, op/idx/state and swap_size. The resume gate boot_status_is_reset() keys solely on those op/idx/state fields, and boot_find_status() explicitly trusts valid magic as implying valid metadata. A forged in-progress status with an oversized swap_size therefore drives the unbounded walk during swap setup — before the primary image's signature is validated, and serial recovery is unauthenticated by design.\n\nThe outcome is an out-of-bounds flash erase or copy, or a non-terminating loop, inside the bootloader: an unbootable or bricked device, with the possibility of bootloader memory corruption. That exceeds what serial recovery is designed to grant, which is only the ability to stage an image that must still pass signature verification.\n\nExposure requires a swap-based update backend — MCUBOOT_SWAP_USING_MOVE (the default for swap builds), MCUBOOT_SWAP_USING_SCRATCH or MCUBOOT_SWAP_USING_OFFSET; overwrite-only, direct-XIP and RAM-load builds are unaffected — together with MCUBOOT_SERIAL_RECOVERY. Without serial recovery the path is only reachable by an attacker who can already write flash directly, which is outside the threat model.\n\nThe fix is to treat the trailer's swap_size as untrusted: reject or clamp it in boot_swap_image() before it becomes copy_size, bounding it by the primary slot's usable image area (sector count x sector size, excluding the trailer) rather than the raw flash_area_get_size(), and aborting recovery with a non-zero error on overflow. The same guard should cover the independent boot_read_swap_size() reads in each backend's boot_read_image_header().",
-    "severity": "medium",
-    "cve_id": "CVE-2026-16666",
-    "cvss_score": 5.7,
-    "affected_products": [],
-    "references": [
-      "https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-ggxc-7xvp-98v3"
-    ],
-    "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-16666.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 60
-  },
-  {
-    "id": "cve-CVE-2026-136141",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:10.970",
-    "title": "CVE-2026-136141 - A vulnerability was identified in Backdrop CMS up to 1.35.2. Affected is the function get_argument o",
-    "description": "A vulnerability was identified in Backdrop CMS up to 1.35.2. Affected is the function get_argument of the file core/modules/views/plugins/views_plugin_argument_default_php.inc of the component Views Module. Such manipulation leads to incorrect authorization. The attack can be launched remotely. The exploit is publicly available and might be used. The config-import path enforces no 'use PHP for settings' check while the Views PHP-code argument plugin executes eval() without a permission check, confirming the authorization bypass. The vendor explains: \"As per our security advisory policy, no security advisory is required when an exploit requires 'advanced permissions'.\"",
-    "severity": "medium",
-    "cve_id": "CVE-2026-136141",
-    "cvss_score": 6.3,
-    "affected_products": [],
-    "references": [
-      "https://backdropcms.org/security-advisory-policy#vulnerabilities-which-require-advanced-permissions",
-      "https://github.com/Gum29/rrrreeeeeeee-readme/blob/main/images/img/Backdrop-RCE-Standard-Vuln-Report-EN.md",
-      "https://vuldb.com/cve/CVE-2026-136141",
-      "https://vuldb.com/submit/1056738",
-      "https://vuldb.com/vuln/442893",
-      "https://vuldb.com/vuln/442893/cti"
-    ],
-    "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-136141.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 60
-  },
-  {
-    "id": "cve-CVE-2026-136139",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:10.760",
-    "title": "CVE-2026-136139 - A vulnerability was determined in Zefan-Cai R-KV up to 6715468b9872442be72e5c97322e4d9c9a2abf55. Thi",
-    "description": "A vulnerability was determined in Zefan-Cai R-KV up to 6715468b9872442be72e5c97322e4d9c9a2abf55. This impacts the function _shard_files of the file FlashInfer/rkv/loader.py of the component FlashInfer weight loader. This manipulation of the argument weight_map causes path traversal. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. Patch name: 0fdff6ed12b58ad4c33aab5a63f66e04555cafb6. To fix this issue, it is recommended to deploy a patch. The vendor was contacted early, responded in a very professional manner and quickly released a fixed version of the affected product.",
-    "severity": "medium",
-    "cve_id": "CVE-2026-136139",
-    "cvss_score": 6.3,
-    "affected_products": [],
-    "references": [
-      "https://github.com/Zefan-Cai/R-KV/",
-      "https://github.com/Zefan-Cai/R-KV/commit/0fdff6ed12b58ad4c33aab5a63f66e04555cafb6",
-      "https://github.com/Zefan-Cai/R-KV/issues/65",
-      "https://github.com/Zefan-Cai/R-KV/pull/66",
-      "https://github.com/user-attachments/files/33945830/poc.zip",
-      "https://vuldb.com/cve/CVE-2026-136139",
-      "https://vuldb.com/submit/1056570",
-      "https://vuldb.com/vuln/442892",
-      "https://vuldb.com/vuln/442892/cti"
-    ],
-    "ai_analysis": {
-      "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-136139.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 60
-  },
-  {
-    "id": "cve-CVE-2026-136136",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:10.560",
-    "title": "CVE-2026-136136 - A vulnerability was identified in Netis WF2409E up to 20261026. Affected by this issue is some unkno",
-    "description": "A vulnerability was identified in Netis WF2409E up to 20261026. Affected by this issue is some unknown functionality of the file /cgi-bin/skk_set.cgi of the component CGI Interface. The manipulation of the argument app/password/new_pwd_confirm/passwd_set/mode_name/wl_link leads to improper authentication. The attack may be initiated remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "severity": "critical",
-    "cve_id": "CVE-2026-136136",
-    "cvss_score": 10,
-    "affected_products": [],
-    "references": [
-      "https://vuldb.com/cve/CVE-2026-136136",
-      "https://vuldb.com/submit/1056731",
-      "https://vuldb.com/vuln/442884",
-      "https://vuldb.com/vuln/442884/cti"
-    ],
-    "ai_analysis": {
-      "risk_score": 100,
-      "impact_assessment": "Potential security vulnerability with critical severity. CVE: CVE-2026-136136.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "critical"
-    },
-    "risk_score": 100
-  },
-  {
-    "id": "cve-CVE-2026-133462",
-    "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:10.413",
-    "title": "CVE-2026-133462 - AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificia",
-    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.6.49 before 0.11.0, the MCPToolBlock auto-lookup allows a shared agent's author to use the MCP credentials of the user who runs it. Anyone who ran a shared agent containing an MCPToolBlock node, and had already connected the MCP server URL that the node names, had that connection used for any read, write, or delete the server exposes, with the result sent to a host chosen by the author. This issue is fixed in version 0.11.0.",
+    "id": "gh-GHSA-48mg-7h69-gpcp",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 could allow a remote authenticated...",
+    "description": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 could allow a remote authenticated attacker to execute arbitrary code due to improper input validation.",
     "severity": "high",
-    "cve_id": "CVE-2026-133462",
-    "cvss_score": 8.7,
+    "cve_id": "CVE-2026-85027",
+    "ghsa_id": "GHSA-48mg-7h69-gpcp",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 75,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-85027.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 75
+  },
+  {
+    "id": "gh-GHSA-6cvh-mhmp-gxj3",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "IBM Process Mining 2.0.0 through 2.2.1 Interim Fix 001 allows authenticated users to execute...",
+    "description": "IBM Process Mining 2.0.0 through 2.2.1 Interim Fix 001 allows authenticated users to execute arbitrary Python code, including OS commands and outbound network connections, without adequate sandboxing or restriction.",
+    "severity": "high",
+    "cve_id": "CVE-2026-86854",
+    "ghsa_id": "GHSA-6cvh-mhmp-gxj3",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 75,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-86854.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 75
+  },
+  {
+    "id": "gh-GHSA-36w3-c732-97w5",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 uses cross-origin resource sharing ...",
+    "description": "IBM InfoSphere Information Server 11.7.0.0 through 11.7.1.6 uses cross-origin resource sharing (CORS) which could allow an attacker to carry out privileged actions as the domain name is not being limited to only trusted domains.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-3364",
+    "ghsa_id": "GHSA-36w3-c732-97w5",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-3364.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 50
+  },
+  {
+    "id": "gh-GHSA-8r4q-f5wx-jwh5",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Destroy callee-local...",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Destroy callee-local dynptrs on subprog return\n\nA data slice is valid only while the specific dynptr that produced it\nremains valid. prepare_func_exit() copies a subprogram return value into\nthe caller and then frees the callee state without applying the normal\ndestruction semantics to dynptrs in the callee stack.\n\nA callee can therefore derive a slice from a local dynptr, return or spill\nthe slice into its caller, and the",
+    "severity": "unknown",
+    "cve_id": "CVE-2026-142942",
+    "ghsa_id": "GHSA-8r4q-f5wx-jwh5",
+    "affected_packages": [],
+    "cwes": [],
+    "references": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-142942.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 50
+  },
+  {
+    "id": "gh-GHSA-vwh7-2784-qq85",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: fix deadlock in...",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: fix deadlock in inline-data truncate transactions\n\nUpdating an inode xattr can cause an ABBA deadlock with inline file\ntruncation:\n\n  ocfs2_truncate_file()\n    down_write(&oi->ip_alloc_sem)\n    ocfs2_truncate_inline()\n      ocfs2_start_trans()\n\n  ocfs2_xattr_set()\n    ocfs2_start_trans()\n    ocfs2_xattr_ibody_set()\n      down_write(&oi->ip_alloc_sem)\n\nThe xattr set path starts the merged transaction before the inode-body",
+    "severity": "unknown",
+    "cve_id": "CVE-2026-142941",
+    "ghsa_id": "GHSA-vwh7-2784-qq85",
+    "affected_packages": [],
+    "cwes": [],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-142941.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 50
+  },
+  {
+    "id": "gh-GHSA-wv53-95j8-739p",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "The Participants Database WordPress plugin through 2.7.8.5 does not restrict the search field of...",
+    "description": "The Participants Database WordPress plugin through 2.7.8.5 does not restrict the search field of its unauthenticated front-end list-search action to the fields an administrator marked searchable, letting unauthenticated attackers use it as a substring oracle over hidden fields, including the private record-access token, to reconstruct that token and then read and edit any participant's full record.",
+    "severity": "unknown",
+    "cve_id": "CVE-2026-96905",
+    "ghsa_id": "GHSA-wv53-95j8-739p",
+    "affected_packages": [],
+    "cwes": [],
+    "references": [
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-96905.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 50
+  },
+  {
+    "id": "gh-GHSA-8485-jm37-68qr",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "The Flexible Quantity & Price Calculator for WooCommerce plugin for WordPress is vulnerable to...",
+    "description": "The Flexible Quantity & Price Calculator for WooCommerce plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.4.3 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with author-level access and above, to create and publish arbitrary fq_template posts that override the price and quantity settings of any WooCommerce product, category, or tag they do not ow",
+    "severity": "medium",
+    "cve_id": "CVE-2026-140020",
+    "ghsa_id": "GHSA-8485-jm37-68qr",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-140020.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 50
+  },
+  {
+    "id": "gh-GHSA-59x5-64jc-x76x",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rtw88: debugfs: don't...",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rtw88: debugfs: don't vzalloc(0) when rsvd_page is read unconfigured\n\nReading the rsvd_page debugfs entry before writing a page offset and\ncount to it calls vzalloc() with a size of zero, because\nrsvd_page.page_num defaults to 0.  vmalloc warns about this:\n\n  WARNING: mm/vmalloc.c:4019 at __vmalloc_node_range_noprof+0x9ac/0xa30\n  ...\n  Call Trace:\n   __vmalloc_node_noprof+0x4c/0x70\n   rtw_debugfs_get_rsvd_page+0x4c/0x110 ",
+    "severity": "unknown",
+    "cve_id": "CVE-2026-142935",
+    "ghsa_id": "GHSA-59x5-64jc-x76x",
+    "affected_packages": [],
+    "cwes": [],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 50,
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-142935.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 50
+  },
+  {
+    "id": "gh-GHSA-hhhp-xx3g-hqmv",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-03T06:30:39Z",
+    "title": "A security flaw has been discovered in YunaiV ruoyi-vue-pro up to 2026.10. This issue affects the...",
+    "description": "A security flaw has been discovered in YunaiV ruoyi-vue-pro up to 2026.10. This issue affects the function updatePriceDecr of the file BrokerageUserMapper.java of the component Brokerage Withdrawal Handler. Performing a manipulation results in time-of-check time-of-use. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks. Upgrading to version 2026.11 is capable of addressing this issue. The patch is named 64d68433ed77ccdde6b1652845d2d1efc",
+    "severity": "low",
+    "cve_id": "CVE-2026-142688",
+    "ghsa_id": "GHSA-hhhp-xx3g-hqmv",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 25,
+      "impact_assessment": "Potential security vulnerability with low severity. CVE: CVE-2026-142688.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "low"
+    },
+    "risk_score": 25
+  },
+  {
+    "id": "cve-CVE-2026-122071",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.947",
+    "title": "CVE-2026-122071 - Improper Verification of Cryptographic Signature vulnerability in Drupal Commerce Escrow allows Sign",
+    "description": "Improper Verification of Cryptographic Signature vulnerability in Drupal Commerce Escrow allows Signature Spoof. This issue affects Commerce Escrow versions: from 0.0.0 to 1.1.0.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-122071",
+    "cvss_score": 6.5,
     "affected_products": [],
     "references": [
-      "https://github.com/Significant-Gravitas/AutoGPT/commit/a10e5b2333aa2fbd2b385686e85605c24a7841d2",
-      "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.11.0",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-rjgp-whm3-w5mj"
+      "https://www.drupal.org/sa-contrib-2026-302"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-122071.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-122070",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.840",
+    "title": "CVE-2026-122070 - Missing Authorization vulnerability in Drupal Commerce Product Alternative allows Forceful Browsing.",
+    "description": "Missing Authorization vulnerability in Drupal Commerce Product Alternative allows Forceful Browsing. This issue affects Commerce Product Alternative versions: from 0.0.0 to 1.0.1.",
+    "severity": "high",
+    "cve_id": "CVE-2026-122070",
+    "cvss_score": 7.3,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-301"
     ],
     "ai_analysis": {
       "risk_score": 85,
-      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-133462.",
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-122070.",
       "affected_industries": [
         "Technology",
         "General"
@@ -1265,24 +833,386 @@
     "risk_score": 85
   },
   {
-    "id": "cve-CVE-2026-133459",
+    "id": "cve-CVE-2026-122069",
     "source": "NVD CVE",
-    "timestamp": "2026-11-25T00:17:10.270",
-    "title": "CVE-2026-133459 - AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificia",
-    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.6.63 before 0.11.0, the Office preview expands an embedded ZIP thumbnail without a size limit. A signed-in user with access to workspace file previews can exhaust the memory of a platform API worker with one small crafted DOCX, XLSX, or PPTX file and one preview request. This issue is fixed in version 0.11.0.",
+    "timestamp": "2026-11-26T01:17:05.720",
+    "title": "CVE-2026-122069 - Improper Verification of Cryptographic Signature vulnerability in Drupal AlternativeCommerce PayPal ",
+    "description": "Improper Verification of Cryptographic Signature vulnerability in Drupal AlternativeCommerce PayPal Checkout allows Signature Spoof. This issue affects AlternativeCommerce PayPal Checkout versions: from 0.0.0 to 1.1.1.",
     "severity": "medium",
-    "cve_id": "CVE-2026-133459",
-    "cvss_score": null,
+    "cve_id": "CVE-2026-122069",
+    "cvss_score": 6.5,
     "affected_products": [],
     "references": [
-      "https://github.com/Significant-Gravitas/AutoGPT/pull/16497",
-      "https://github.com/Significant-Gravitas/AutoGPT/pull/16499",
-      "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.11.0",
-      "https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-qxw2-mr3h-jf6g"
+      "https://www.drupal.org/sa-contrib-2026-300"
     ],
     "ai_analysis": {
       "risk_score": 60,
-      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-133459.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-122069.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-122068",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.610",
+    "title": "CVE-2026-122068 - Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability i",
+    "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Highlight Js syntax highlighter allows Reflected XSS. This issue affects Highlight Js syntax highlighter versions: from 0.0.0 to 1.3.1.",
+    "severity": "high",
+    "cve_id": "CVE-2026-122068",
+    "cvss_score": 7.3,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-299"
+    ],
+    "ai_analysis": {
+      "risk_score": 85,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-122068.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 85
+  },
+  {
+    "id": "cve-CVE-2026-122067",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.497",
+    "title": "CVE-2026-122067 - Authentication Bypass Using an Alternate Path or Channel vulnerability in Drupal REST & JSON API Aut",
+    "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Drupal REST & JSON API Authentication for Drupal allows Authentication Bypass. This issue affects REST & JSON API Authentication for Drupal versions: from 0.0.0 to 3.2.1.",
+    "severity": "high",
+    "cve_id": "CVE-2026-122067",
+    "cvss_score": 8.6,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-298"
+    ],
+    "ai_analysis": {
+      "risk_score": 85,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-122067.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 85
+  },
+  {
+    "id": "cve-CVE-2026-122066",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.380",
+    "title": "CVE-2026-122066 - Missing Authorization vulnerability in Drupal Workflow Notifications allows Forceful Browsing. This ",
+    "description": "Missing Authorization vulnerability in Drupal Workflow Notifications allows Forceful Browsing. This issue affects Workflow Notifications versions: from 0.0.0 to 3.0.3.",
+    "severity": "high",
+    "cve_id": "CVE-2026-122066",
+    "cvss_score": 7.3,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-297"
+    ],
+    "ai_analysis": {
+      "risk_score": 85,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-122066.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 85
+  },
+  {
+    "id": "cve-CVE-2026-122058",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.263",
+    "title": "CVE-2026-122058 - Incorrect Authorization vulnerability in Drupal Simple OAuth (OAuth2) & OpenID Connect allows Forcef",
+    "description": "Incorrect Authorization vulnerability in Drupal Simple OAuth (OAuth2) & OpenID Connect allows Forceful Browsing. This issue affects Simple OAuth (OAuth2) & OpenID Connect versions: from 0.0.0 to 5.2.6, from 6.0.0 to 6.0.10, from 6.1.0 to 6.1.4.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-122058",
+    "cvss_score": 6.6,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-296"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-122058.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-122057",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.143",
+    "title": "CVE-2026-122057 - Missing Authorization vulnerability in Drupal S3 File System CORS Upload allows Forceful Browsing. T",
+    "description": "Missing Authorization vulnerability in Drupal S3 File System CORS Upload allows Forceful Browsing. This issue affects S3 File System CORS Upload versions: from 0.0.0 to 1.3.0.",
+    "severity": "high",
+    "cve_id": "CVE-2026-122057",
+    "cvss_score": 7.3,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-295"
+    ],
+    "ai_analysis": {
+      "risk_score": 85,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-122057.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 85
+  },
+  {
+    "id": "cve-CVE-2026-118566",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:05.030",
+    "title": "CVE-2026-118566 - Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability i",
+    "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Content Synchronizer allows Cross-Site Scripting (XSS). This issue affects Content Synchronizer versions: from 0.0.0 to 4.1.1.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-118566",
+    "cvss_score": null,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-294"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-118566.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-118547",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:04.910",
+    "title": "CVE-2026-118547 - Deserialization of Untrusted Data vulnerability in Drupal Content Synchronizer allows Object Injecti",
+    "description": "Deserialization of Untrusted Data vulnerability in Drupal Content Synchronizer allows Object Injection. This issue affects Content Synchronizer versions: from 0.0.0 to 4.1.1.",
+    "severity": "high",
+    "cve_id": "CVE-2026-118547",
+    "cvss_score": 7.2,
+    "affected_products": [],
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-293"
+    ],
+    "ai_analysis": {
+      "risk_score": 85,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-118547.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 85
+  },
+  {
+    "id": "cve-CVE-2026-114507",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T01:17:04.733",
+    "title": "CVE-2026-114507 - LightRAG provides simple and fast retrieval-augmented generation. Prior to 1.5.5, query responses ar",
+    "description": "LightRAG provides simple and fast retrieval-augmented generation. Prior to 1.5.5, query responses are cached under a key that omits conversation_history, so an unauthenticated attacker can poison the cached answers returned to other users who send the same query. This issue is fixed in version 1.5.5.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-114507",
+    "cvss_score": 6.5,
+    "affected_products": [],
+    "references": [
+      "https://github.com/HKUDS/LightRAG/releases/tag/v1.5.5",
+      "https://github.com/HKUDS/LightRAG/security/advisories/GHSA-597m-w632-p8qv"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-114507.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-136875",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T00:17:30.030",
+    "title": "CVE-2026-136875 - A security flaw has been discovered in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT18",
+    "description": "A security flaw has been discovered in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT1800, GL-B3000, GL-BE3600, GL-BE6500, GL-BE9300, GL-BE10000, GL-BE14000, GL-E750, GL-E750V2, GL-E5800, GL-MT300N-V2, GL-MT1300, GL-MT2500, GL-MT2500A, GL-MT3000, GL-MT3600BE, GL-MT5000, GL-MT6000, GL-SFT1200, GL-X300B, GL-X750, GL-X750V2, GL-X2000, GL-X3000, GL-XE300 and GL-XE3000. Affected by this issue is the function plugins.set_config of the file /rpc of the component Management RPC. Performing a manipulation results in null pointer dereference. It is possible to initiate the attack remotely. It is advisable to upgrade the affected component. This CVE was requested by the vendor.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-136875",
+    "cvss_score": 4.9,
+    "affected_products": [],
+    "references": [
+      "https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/plugins.set_config%20Null%20Pointer%20Dereference%20Denial-of-Service%20Vulnerability%20After%20Authentication.md",
+      "https://vuldb.com/cve/CVE-2026-136875",
+      "https://vuldb.com/submit/933792",
+      "https://vuldb.com/vuln/443830",
+      "https://vuldb.com/vuln/443830/cti"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-136875.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-136874",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T00:17:29.777",
+    "title": "CVE-2026-136874 - A vulnerability was identified in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT1800, G",
+    "description": "A vulnerability was identified in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT1800, GL-B3000, GL-BE3600, GL-BE6500, GL-BE9300, GL-BE10000, GL-BE14000, GL-E750, GL-E750V2, GL-E5800, GL-MT300N-V2, GL-MT1300, GL-MT2500, GL-MT2500A, GL-MT3000, GL-MT3600BE, GL-MT5000, GL-MT6000, GL-SFT1200, GL-X300B, GL-X750, GL-X750V2, GL-X2000, GL-X3000, GL-XE300 and GL-XE3000. Affected by this vulnerability is the function plugins.install_package of the file /rpc of the component Management RPC. Such manipulation leads to null pointer dereference. The attack may be performed from remote. Upgrading the affected component is advised. This CVE was requested by the vendor.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-136874",
+    "cvss_score": 4.9,
+    "affected_products": [],
+    "references": [
+      "https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/plugins.install_package%20Null%20Pointer%20Dereference%20Denial-of-Service%20Vulnerability%20After%20Authentication.md",
+      "https://vuldb.com/cve/CVE-2026-136874",
+      "https://vuldb.com/submit/933791",
+      "https://vuldb.com/vuln/443829",
+      "https://vuldb.com/vuln/443829/cti"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-136874.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-136873",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T00:17:29.527",
+    "title": "CVE-2026-136873 - A vulnerability was determined in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT1800, G",
+    "description": "A vulnerability was determined in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT1800, GL-B3000, GL-BE3600, GL-BE6500, GL-BE9300, GL-BE10000, GL-BE14000, GL-E750, GL-E750V2, GL-E5800, GL-MT300N-V2, GL-MT1300, GL-MT2500, GL-MT2500A, GL-MT3000, GL-MT3600BE, GL-MT5000, GL-MT6000, GL-SFT1200, GL-X300B, GL-X750, GL-X750V2, GL-X2000, GL-X3000, GL-XE300 and GL-XE3000. Affected is the function plugins.get_package_info of the file /rpc of the component Management RPC. This manipulation causes null pointer dereference. The attack is possible to be carried out remotely. It is recommended to upgrade the affected component. This CVE was requested by the vendor.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-136873",
+    "cvss_score": 4.9,
+    "affected_products": [],
+    "references": [
+      "https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/plugins.get_package_info%20Null%20Pointer%20Dereference%20Denial-of-Service%20Vulnerability%20After%20Authentication.md",
+      "https://vuldb.com/cve/CVE-2026-136873",
+      "https://vuldb.com/submit/933788",
+      "https://vuldb.com/vuln/443828",
+      "https://vuldb.com/vuln/443828/cti"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-136873.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "medium"
+    },
+    "risk_score": 60
+  },
+  {
+    "id": "cve-CVE-2026-136872",
+    "source": "NVD CVE",
+    "timestamp": "2026-11-26T00:17:29.277",
+    "title": "CVE-2026-136872 - A vulnerability was found in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT1800, GL-B30",
+    "description": "A vulnerability was found in GL.iNet GL-A1300, GL-AR300M, GL-AR300M16, GL-AX1800, GL-AXT1800, GL-B3000, GL-BE3600, GL-BE6500, GL-BE9300, GL-BE10000, GL-BE14000, GL-E750, GL-E750V2, GL-E5800, GL-MT300N-V2, GL-MT1300, GL-MT2500, GL-MT2500A, GL-MT3000, GL-MT3600BE, GL-MT5000, GL-MT6000, GL-SFT1200, GL-X300B, GL-X750, GL-X750V2, GL-X2000, GL-X3000, GL-XE300 and GL-XE3000. This impacts the function ovpn-client.set_group of the file /rpc of the component Management RPC. The manipulation results in null pointer dereference. The attack can be executed remotely. Upgrading the affected component is recommended. This CVE was requested by the vendor.",
+    "severity": "medium",
+    "cve_id": "CVE-2026-136872",
+    "cvss_score": 4.9,
+    "affected_products": [],
+    "references": [
+      "https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/ovpn-client.set_group%20Null%20Pointer%20Dereference%20Denial-of-Service%20Vulnerability%20After%20Authentication.md",
+      "https://vuldb.com/cve/CVE-2026-136872",
+      "https://vuldb.com/submit/933787",
+      "https://vuldb.com/vuln/443827",
+      "https://vuldb.com/vuln/443827/cti"
+    ],
+    "ai_analysis": {
+      "risk_score": 60,
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-136872.",
       "affected_industries": [
         "Technology",
         "General"
