@@ -1,8 +1,8 @@
 [
   {
-    "id": "twitter-1798555879847-1",
+    "id": "twitter-1798586519619-1",
     "source": "Twitter Security",
-    "timestamp": "2026-12-29T14:51:19.847Z",
+    "timestamp": "2026-12-29T23:21:59.619Z",
     "title": "New ransomware campaign targeting cloud infrastructure",
     "description": "Security researchers have identified a new ransomware variant specifically designed to target cloud-based infrastructure. The campaign uses compromised CI/CD pipelines to deploy malicious code.",
     "severity": "high",
@@ -26,9 +26,9 @@
     "risk_score": 75
   },
   {
-    "id": "hn-1798555879847-1",
+    "id": "hn-1798586519619-1",
     "source": "HackerNews",
-    "timestamp": "2026-12-29T14:51:19.847Z",
+    "timestamp": "2026-12-29T23:21:59.619Z",
     "title": "Show HN: Open-source vulnerability scanner",
     "description": "New tool automatically scans dependencies for known vulnerabilities and suggests patches. Gaining traction in the security community.",
     "severity": "low",
@@ -52,16 +52,110 @@
     "risk_score": 25
   },
   {
-    "id": "gh-GHSA-hc55-mf8h-f4pq",
+    "id": "gh-GHSA-x524-jrqf-vwq6",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/zcrypt: Put the opened...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/zcrypt: Put the opened zcdn device in zcrypt_release()\n\nzcrypt_open() keeps the device reference returned by\nfind_zcdndev_by_devt() and stores a pointer to that device's permissions\nin filp->private_data. zcrypt_release() instead looks the device up\nagain by its devt and drops two references on the result.\n\nIf the original zcdn device is destroyed while the file is open, the\nlookup can find no device or a new device using ",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161613",
-    "ghsa_id": "GHSA-hc55-mf8h-f4pq",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:20:38Z",
+    "title": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
+    "description": "### Impact\n\nBrotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution.\n\nAny code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInpu",
+    "severity": "critical",
+    "cve_id": null,
+    "ghsa_id": "GHSA-x524-jrqf-vwq6",
+    "affected_packages": [
+      "com.aayushatharva.brotli4j:brotli4j",
+      "com.aayushatharva.brotli4j:all",
+      "com.aayushatharva.brotli4j:native-linux-x86_64",
+      "com.aayushatharva.brotli4j:native-linux-aarch64",
+      "com.aayushatharva.brotli4j:native-linux-armv7",
+      "com.aayushatharva.brotli4j:native-linux-ppc64le",
+      "com.aayushatharva.brotli4j:native-linux-riscv64",
+      "com.aayushatharva.brotli4j:native-linux-s390x",
+      "com.aayushatharva.brotli4j:native-osx-x86_64",
+      "com.aayushatharva.brotli4j:native-osx-aarch64",
+      "com.aayushatharva.brotli4j:native-windows-x86_64",
+      "com.aayushatharva.brotli4j:native-windows-aarch64"
+    ],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 90,
+      "impact_assessment": "Potential security vulnerability with critical severity. ",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "critical"
+    },
+    "risk_score": 90
+  },
+  {
+    "id": "gh-GHSA-ch2x-r546-f75q",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-29T23:19:58Z",
+    "title": "Forge: Denial of service in RSA key generation with an even public exponent or an invalid key size",
+    "description": "### Summary\n`pki.rsa.generateKeyPair()` did not validate the public exponent `e`. With an even exponent, key generation never finishes and blocks the calling thread at 100% CPU; other invalid exponents (negative, 1, non-integer, strings) loop the same way or return unusable key pairs. Small or non-integer key sizes (`bits`) also loop forever. Fixed in node-forge 1.4.5.\n\n### Details\n`pki.rsa.generateKeyPair()`, `pki.rsa.createKeyPairGenerationState()` and `pki.rsa.stepKeyPairGenerationState()` (`",
+    "severity": "low",
+    "cve_id": "CVE-2026-161306",
+    "ghsa_id": "GHSA-ch2x-r546-f75q",
+    "affected_packages": [
+      "node-forge"
+    ],
+    "cwes": [
+      null,
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 25,
+      "impact_assessment": "Potential security vulnerability with low severity. CVE: CVE-2026-161306.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "low"
+    },
+    "risk_score": 25
+  },
+  {
+    "id": "gh-GHSA-663w-cv8g-jj2p",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-29T23:16:53Z",
+    "title": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
+    "description": "### Summary\n\nBun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources.\n\nBun 1.4.4 updates brotli to 1.2.1, which contains the fix.\n\nThis is a bug in the brotli library, not in Bun's own code. Other projects that bundle brotli are affected in the same way. Node.js published fixes",
+    "severity": "high",
+    "cve_id": null,
+    "ghsa_id": "GHSA-663w-cv8g-jj2p",
+    "affected_packages": [
+      "bun"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
       null,
       null,
@@ -70,8 +164,56 @@
       null
     ],
     "ai_analysis": {
+      "risk_score": 75,
+      "impact_assessment": "Potential security vulnerability with high severity. ",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 75
+  },
+  {
+    "id": "gh-GHSA-xmcr-vgrj-vxj8",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-29T23:15:30Z",
+    "title": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
+    "description": "The regular expression patterns used to recognize the `Naver` InApp browser and `Archos` devices can take a very long time to process certain specially crafted User-Agent strings, which can keep a server busy for a long time. \n\nOnly server-side use of UAParser.js is affected, and the impact is availability only. When UAParser.js runs in a browser, an attacker can only slow down their own page.\n\nThe fixes are in these commits:\n- https://github.com/faisalman/ua-parser-js/commit/40a3b94f5e751c16ab5",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162117",
+    "ghsa_id": "GHSA-xmcr-vgrj-vxj8",
+    "affected_packages": [
+      "ua-parser-js",
+      "ua-parser-js",
+      "ua-parser-js",
+      "@ua-parser-js/pro-personal",
+      "@ua-parser-js/pro-business",
+      "@ua-parser-js/pro-enterprise"
+    ],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161613.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162117.",
       "affected_industries": [
         "Technology",
         "General"
@@ -86,17 +228,30 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-vwrj-3m86-5r6j",
+    "id": "gh-GHSA-49pp-h3pg-v763",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: acpi: Hold...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()\n\nacpi_dev_gpio_irq_wake_get_by() obtains a descriptor from\n__acpi_find_gpio() without holding gpio_devices_srcu or acquiring a\nreference to desc->gdev.  Because acpi_get_gpiod() releases its\ngpio_device reference before returning, a concurrent GPIO controller\nunbind can free gdev and gdev->descs before gpiod_to_irq() and the\nsubsequent descriptor confi",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161619",
-    "ghsa_id": "GHSA-vwrj-3m86-5r6j",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:14:59Z",
+    "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+    "description": "### Summary\n\nThe OpenTelemetry Go OTLP exporters can place a string containing invalid UTF-8 into a protobuf string field. Protobuf marshaling then rejects the entire export request. In a reproduced trace configuration, an unauthenticated HTTP request supplies the malformed string through its `User-Agent` header. When the resulting span shares a batch with spans from other requests, none of the spans in that batch reach the collector. Repeated malformed requests can cause continuing trace loss w",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162188",
+    "ghsa_id": "GHSA-49pp-h3pg-v763",
+    "affected_packages": [
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
+      null,
+      null,
+      null,
       null,
       null,
       null,
@@ -105,7 +260,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161619.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162188.",
       "affected_industries": [
         "Technology",
         "General"
@@ -120,17 +275,33 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-j4qm-272x-7hjx",
+    "id": "gh-GHSA-fjhj-hvgg-j937",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: skbuff: limit folio...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: skbuff: limit folio refcount when rearranging skb frags\n\nVarious networking features take additional references to frag pages\nthat are still referenced elsewhere when rearranging skb frags, for\nexample software GSO segmentation, TCP receive coalescing of clones, SACK\nshifting and MTU probing. This is an effective way for multiplying folio\nreferences held by an skb, allowing for exceeding folio refcount limits.\n\nThis is not",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161618",
-    "ghsa_id": "GHSA-j4qm-272x-7hjx",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:13:48Z",
+    "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+    "description": "## Summary\n\nA retryable OTLP response can make the exporter retry loop bypass `RetryConfig.MaxElapsedTime`. In current HTTP exporter releases, a parseable `Retry-After` value of at least 9,223,372,037 seconds, or a sufficiently distant HTTP date, becomes `math.MaxInt64` as a `time.Duration`. The loop checks `elapsed + throttle > maxElapsedTime`; that addition overflows, so it starts an effectively 292-year wait instead of rejecting a delay beyond the retry budget.\n\nWith OpenTelemetry Go v1.47.0'",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162186",
+    "ghsa_id": "GHSA-fjhj-hvgg-j937",
+    "affected_packages": [
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric",
+      "go.opentelemetry.io/otel/exporters/otlp/internal/retry"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
+      null,
+      null,
+      null,
+      null,
       null,
       null,
       null,
@@ -139,7 +310,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161618.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162186.",
       "affected_industries": [
         "Technology",
         "General"
@@ -154,17 +325,30 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-98j4-hw96-97h4",
+    "id": "gh-GHSA-g3pw-h497-xqr9",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ncan: j1939: fix \"struct...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncan: j1939: fix \"struct j1939_ecu\" refcount leak\n\nsyzbot is reporting \"struct j1939_ecu\" refcount leak, for\n\n  j1939_ecu_get(ecu);\n  priv->ents[ecu->addr] = ecu;\n\nin j1939_ecu_map_locked() from j1939_ecu_timer_handler() can succeed\neven after\n\n  priv->ents[ecu->addr] = NULL;\n  j1939_ecu_put(ecu);\n\nin j1939_ecu_unmap_locked() from j1939_ecu_unmap_all() from\n__j1939_rx_release() from j1939_netdev_stop() has completed.\n\nFix this p",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161614",
-    "ghsa_id": "GHSA-98j4-hw96-97h4",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:12:04Z",
+    "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+    "description": "## Summary\n\nDuring OTLP exporter configuration, malformed header settings can place credentials in diagnostic output. In `otlploggrpc` and `otlploghttp`, one malformed entry in `OTEL_EXPORTER_OTLP_HEADERS` or `OTEL_EXPORTER_OTLP_LOGS_HEADERS` causes an error containing the **entire raw header setting**, including otherwise valid credential headers. The default OpenTelemetry error handler writes that error to stderr. The metric and trace exporters report the malformed entry or value, rather than ",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162195",
+    "ghsa_id": "GHSA-g3pw-h497-xqr9",
+    "affected_packages": [
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
+    ],
+    "cwes": [
+      null,
+      null,
+      null
+    ],
     "references": [
+      null,
+      null,
       null,
       null,
       null,
@@ -173,7 +357,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161614.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162195.",
       "affected_industries": [
         "Technology",
         "General"
@@ -188,17 +372,24 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-3682-5m2h-xv3w",
+    "id": "gh-GHSA-82cr-xv6r-xmmx",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nsched_ext: Don't enable a...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsched_ext: Don't enable a task twice when it migrates during fork\n\nA cgroup.procs write can migrate a new task between cgroup_post_fork()\nand scx_post_fork(), while it is still in SCX_TASK_INIT. If the new\ncgroup belongs to another scheduler, scx_rehome_task() sets the task\nREADY there and, on the ext class, enables it. scx_post_fork() then does\nthe same again, so ops.enable() runs twice, or the state check warns\nabout READY ->",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161617",
-    "ghsa_id": "GHSA-3682-5m2h-xv3w",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:10:45Z",
+    "title": "HTML Minifier: Cross-site scripting via decoded CSS escapes in minified `style` elements",
+    "description": "### Summary\n\nWith `minifyCSS` enabled (including the comprehensive preset and the CLI’s `--zero` mode), CSS escapes in strings and `url()` values are decoded by Lightning CSS and the result is written back into `style` elements unchecked. CSS that spells `</style>` only through escapes (e.g., `\\3c /style>`) ends the element early after minification, letting following text be parsed as markup. In inline SVG, decoded `<` is written as markup, and with `minifySVG` the style sheet can be wrapped in ",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162115",
+    "ghsa_id": "GHSA-82cr-xv6r-xmmx",
+    "affected_packages": [
+      "html-minifier",
+      "html-minifier-next"
+    ],
+    "cwes": [
+      null,
+      null
+    ],
     "references": [
+      null,
       null,
       null,
       null,
@@ -206,7 +397,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161617.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162115.",
       "affected_industries": [
         "Technology",
         "General"
@@ -221,16 +412,20 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-9v64-fqpp-xw3r",
+    "id": "gh-GHSA-8282-h5g3-523j",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ncan: gw: reject frame format...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncan: gw: reject frame format changes in UID updates\n\nUID updates replace only the modification rules of an existing gateway\njob. The job keeps its original flags and hop limit, while cgw_parse_attr()\nselects modification functions using the flags supplied with the update.\nA request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data\noperations on a Classical CAN job.\n\nAs in cgw_remove_job(), require both the flags a",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161615",
-    "ghsa_id": "GHSA-9v64-fqpp-xw3r",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:09:30Z",
+    "title": "node-tar ignores the ustar path prefix when the version field isn't '00', unlike GNU tar and Python",
+    "description": "## Summary\nnode-tar joins the 155-byte ustar `prefix` field onto the entry name only when the magic+version bytes exactly equal `ustar\\0` + ASCII `00`. A version field of two NUL bytes (`ustar\\0\\0\\0`) — which GNU tar 1.35 and Python `tarfile` both accept as valid ustar and for which they both honor the prefix — causes node-tar to skip the entire prefix-join block, so the path becomes just the short `name` and the attacker-controlled 155-byte prefix (which can carry directory components or `../` ",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162097",
+    "ghsa_id": "GHSA-8282-h5g3-523j",
+    "affected_packages": [
+      "tar"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
       null,
       null,
@@ -240,7 +435,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161615.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162097.",
       "affected_industries": [
         "Technology",
         "General"
@@ -255,16 +450,20 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-9jcm-pf2h-5gqr",
+    "id": "gh-GHSA-844h-fxvq-x544",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: util: Fix...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: util: Fix transport teardown on util_probe() failure\n\nCommit 07a756a49f4b (\"Drivers: hv: util: Avoid accessing a ringbuffer\nnot initialized yet\") moved the creation of the KVP and VSS transports\nafter vmbus_open(). util_probe() still calls srv->util_deinit() when\nvmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and\nhv_vss_deinit() destroy hvt unconditionally.\n\nOn the first probe, or when hvutil_tran",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161612",
-    "ghsa_id": "GHSA-9jcm-pf2h-5gqr",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:08:20Z",
+    "title": "node-tar prefers a PAX path over a preceding GNU long name, unlike Python tarfile",
+    "description": "## Summary\nnode-tar aborts only when a GNU long-name/long-link entry follows a PAX header (the direction fixed in commit `e14c074`). The symmetric order — a GNU `L`/`K` entry *then* a PAX `x` header for the same entry — is not guarded. node-tar prefers the PAX value (agreeing with GNU tar), but Python `tarfile` (3.13/3.14) prefers the GNU-long value, producing a clean entry-name and symlink-linkpath differential. The maintainer's own `e14c074` commit message asserts \"a PAX header after a GNU lon",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162099",
+    "ghsa_id": "GHSA-844h-fxvq-x544",
+    "affected_packages": [
+      "tar"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
       null,
       null,
@@ -274,7 +473,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161612.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162099.",
       "affected_industries": [
         "Technology",
         "General"
@@ -289,17 +488,22 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-r5c5-47qx-r4r2",
+    "id": "gh-GHSA-p4w4-63wp-74wq",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nmshv: Don't free overlay...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmshv: Don't free overlay pages after a failed unmap\n\nOn L1VH partitions where the VMM can provide overlay GPFNs, the kernel\nallocates the VP state and stats pages and supplies them to the\nhypervisor as overlay locations through hv_map_vp_state_page() and\nhv_map_stats_page(). The hypervisor may write intercept messages,\nregister state, and statistics to these pages. Only a successful\nHVCALL_UNMAP_VP_STATE_PAGE or HVCALL_UNMAP_ST",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161610",
-    "ghsa_id": "GHSA-r5c5-47qx-r4r2",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T23:01:11Z",
+    "title": "node-tar: Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar",
+    "description": "## Summary\nWhen a ustar header declares typeflag `0` (regular file) but has a name ending in `/`, node-tar reclassifies it to a Directory and then force-zeros its size, discarding the non-zero native ustar size field. The parser then interprets the bytes the header declared as its body as the NEXT header blocks, surfacing entries that both GNU tar and Python `tarfile` hide. Because npm extracts packages with node-tar, a supply-chain audit scanner built on GNU tar or Python sees a benign archive ",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162100",
+    "ghsa_id": "GHSA-p4w4-63wp-74wq",
+    "affected_packages": [
+      "tar"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
+      null,
       null,
       null,
       null,
@@ -307,7 +511,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161610.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162100.",
       "affected_industries": [
         "Technology",
         "General"
@@ -322,16 +526,20 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-ff9h-rq8m-rj9g",
+    "id": "gh-GHSA-5mp5-f8vr-fwgg",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:47Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nkprobes: Fix...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed\n\nWhen an unused optprobe aggregator is queued on unoptimizing_list and a\nnew kprobe is registered at the same address, reuse_unused_kprobe()\nunconditionally clears KPROBE_FLAG_DISABLED and calls optimize_kprobe().\nThis causes several corner-case bugs:\n\n1. If kprobes_all_disarmed is true, optimize_kprobe() returns early while\n   leaving the aggregator on unoptim",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161616",
-    "ghsa_id": "GHSA-ff9h-rq8m-rj9g",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T22:58:20Z",
+    "title": "node-tar: Oversized PAX header is silently ignored, causing a parser differential that hides archive entries from other tar implementations",
+    "description": "### Summary\n\nWhen a PAX extended header (`x`) is larger than `maxMetaEntrySize` (1 MiB by default), node-tar silently ignores it and continues. If that header carried a `size` record for the next entry, node-tar uses the ustar `size` field instead, so it frames the archive differently from GNU tar and Python `tarfile`. Bytes that those tools treat as the *content* of one file are parsed by node-tar as *additional archive entries* and extracted.\n\nThe result is a tarball whose contents differ depe",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162101",
+    "ghsa_id": "GHSA-5mp5-f8vr-fwgg",
+    "affected_packages": [
+      "tar"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
       null,
       null,
@@ -341,7 +549,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161616.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162101.",
       "affected_industries": [
         "Technology",
         "General"
@@ -356,16 +564,20 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-q6x8-q6rf-jffj",
+    "id": "gh-GHSA-qm2x-gh7j-rqqf",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:46Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: vmbus: copy...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: vmbus: copy dynamic IDs before dropping the lock\n\nDynamic IDs are freed by remove_id_store() while holding dynids.lock, so a\npointer into a dynamic ID entry is valid only while that lock is held.\nhv_vmbus_dynid_match() currently returns such a pointer after unlocking. A\nconcurrent remove_id write can therefore free the entry before a driver\nprobe dereferences it.\n\nCopy a matching dynamic ID under the lock and pass ",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161611",
-    "ghsa_id": "GHSA-q6x8-q6rf-jffj",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T22:58:02Z",
+    "title": "node-tar: After a header the parser refuses, its body is read as headers and its PAX fields go to the next entry",
+    "description": "### Summary\n\nThe README says that the parser reads archives in the same way as GNU tar and bsdtar, \"Thus an archive cannot show different entries to this package than to GNU tar or bsdtar\" (README.md, \"What extract() does\"). There is one exception in the code. When the parser refuses a header as TAR_ENTRY_INVALID (\"linkpath forbidden\" or \"linkpath required\"), it moves on by one 512-byte block. The size in that header is not used to skip the body, so the body is read as more headers. The pending ",
+    "severity": "medium",
+    "cve_id": "CVE-2026-162102",
+    "ghsa_id": "GHSA-qm2x-gh7j-rqqf",
+    "affected_packages": [
+      "tar"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
       null,
       null,
@@ -375,7 +587,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161611.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-162102.",
       "affected_industries": [
         "Technology",
         "General"
@@ -390,17 +602,66 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-47j9-8882-9292",
+    "id": "gh-GHSA-7vx5-x39w-q24g",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:45Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nfsverity: Hold inode lock...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfsverity: Hold inode lock while building the Merkle tree\n\nFS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,\nrelying on deny_write_access() to keep the file from changing.\n\nHowever, that doesn't exclude operations that take i_rwsem without\nneeding a writable fd.  Some of these are available to the file owner\n(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the\nfile) and interfere with enabling v",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161608",
-    "ghsa_id": "GHSA-47j9-8882-9292",
-    "affected_packages": [],
-    "cwes": [],
+    "timestamp": "2026-12-29T22:57:15Z",
+    "title": "WooCommerce: Blind SQL Injection in Authenticated Webhook Search API",
+    "description": "### Impact\nThis vulnerability impacts all WooCommerce sites running 3.3.0 or later of the WooCommerce plugin. Malicious actors (already) having admin access, or API keys to the WooCommerce site can exploit vulnerable endpoints of `/wp-json/wc/v3/webhooks`, `/wp-json/wc/v2/webhooks` and other webhook listing API. Read-only SQL queries can be executed using this exploit, while data will not be returned, by carefully crafting `search` parameter information can be disclosed using timing and related ",
+    "severity": "medium",
+    "cve_id": "CVE-2021-32790",
+    "ghsa_id": "GHSA-7vx5-x39w-q24g",
+    "affected_packages": [
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce",
+      "woocommerce/woocommerce"
+    ],
+    "cwes": [
+      null
+    ],
     "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
       null,
       null,
       null,
@@ -408,7 +669,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161608.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2021-32790.",
       "affected_industries": [
         "Technology",
         "General"
@@ -423,17 +684,21 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-m664-wxrp-x583",
+    "id": "gh-GHSA-7848-fpcq-6q7h",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:45Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nkernfs: check the active...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkernfs: check the active count only before a node's first activation\n\nWriting 0 and then 1 to cgroup.pressure hides a cgroup's pressure files\nand shows them again with kernfs_show(). If a PSI trigger is written to\none of these files at the same time, the show can hit this warning:\n\n  WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0\n  Call Trace:\n   kernfs_show+0xa8/0xe0\n   cgroup_pressure_write+0x17c/0x220\n   cgro",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161607",
-    "ghsa_id": "GHSA-m664-wxrp-x583",
+    "timestamp": "2026-12-29T21:32:45Z",
+    "title": "DrayTek VigorAP 805, 905, and 962C running DrayOS5 firmware before 5.1.2 contain an...",
+    "description": "DrayTek VigorAP 805, 905, and 962C running DrayOS5 firmware before 5.1.2 contain an unauthenticated OS command injection vulnerability in the json_proc handler of the libseeds.so web-management library. The handler builds a cp shell command from the pid request field without quoting or validation and runs it through popen() before the requested operation is dispatched, and operation 552 of /cgi-bin/webproc.cgi is exempt from the session check. Remote unauthenticated attackers can send a single c",
+    "severity": "critical",
+    "cve_id": "CVE-2026-89014",
+    "ghsa_id": "GHSA-7848-fpcq-6q7h",
     "affected_packages": [],
-    "cwes": [],
+    "cwes": [
+      null
+    ],
     "references": [
+      null,
+      null,
       null,
       null,
       null,
@@ -441,8 +706,115 @@
       null
     ],
     "ai_analysis": {
+      "risk_score": 90,
+      "impact_assessment": "Potential security vulnerability with critical severity. CVE: CVE-2026-89014.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "critical"
+    },
+    "risk_score": 90
+  },
+  {
+    "id": "gh-GHSA-r8wh-cqfw-m8mw",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-29T21:32:45Z",
+    "title": "Shuffle through 2.3.0 contains a missing authorization vulnerability in the user registration and...",
+    "description": "Shuffle through 2.3.0 contains a missing authorization vulnerability in the user registration and password change endpoints that allows an administrator of any organization to take over any account on the installation. POST /api/v1/users/register with an existing username appends the caller's organization to the target user's organization list without checking that the caller may add that user, and POST /api/v1/users/passwordchange then accepts the shared organization as authorization and overwr",
+    "severity": "high",
+    "cve_id": "CVE-2026-66726",
+    "ghsa_id": "GHSA-r8wh-cqfw-m8mw",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 75,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-66726.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "high"
+    },
+    "risk_score": 75
+  },
+  {
+    "id": "gh-GHSA-vp3j-m4x9-2wcg",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-29T21:32:44Z",
+    "title": "DrayTek VigorAP 805, 905, and 962C running DrayOS5 firmware before 5.1.2 contain an...",
+    "description": "DrayTek VigorAP 805, 905, and 962C running DrayOS5 firmware before 5.1.2 contain an authentication bypass vulnerability in /cgi-bin/webproc.cgi. Operation 552 is on the pre-authentication exception list, and a request to it with an empty body returns a success code that the web wrapper treats as a successful login, issuing a valid session cookie and CSRF token without checking any password. Remote unauthenticated attackers can obtain an administrative session to read the device configuration and",
+    "severity": "critical",
+    "cve_id": "CVE-2026-89015",
+    "ghsa_id": "GHSA-vp3j-m4x9-2wcg",
+    "affected_packages": [],
+    "cwes": [
+      null
+    ],
+    "references": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ai_analysis": {
+      "risk_score": 90,
+      "impact_assessment": "Potential security vulnerability with critical severity. CVE: CVE-2026-89015.",
+      "affected_industries": [
+        "Technology",
+        "General"
+      ],
+      "recommended_actions": [
+        "Review affected systems",
+        "Apply security patches if available",
+        "Monitor for suspicious activity"
+      ],
+      "urgency": "critical"
+    },
+    "risk_score": 90
+  },
+  {
+    "id": "gh-GHSA-v558-hvm2-mh8r",
+    "source": "GitHub Security",
+    "timestamp": "2026-12-29T21:32:43Z",
+    "title": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "severity": "unknown",
+    "cve_id": "CVE-2026-65692",
+    "ghsa_id": "GHSA-v558-hvm2-mh8r",
+    "affected_packages": [],
+    "cwes": [],
+    "references": [
+      null,
+      null
+    ],
+    "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161607.",
+      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-65692.",
       "affected_industries": [
         "Technology",
         "General"
@@ -457,25 +829,30 @@
     "risk_score": 50
   },
   {
-    "id": "gh-GHSA-85fh-v7c4-vp63",
+    "id": "gh-GHSA-gr44-vg2g-rr44",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:45Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix SEEK_DATA...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix SEEK_DATA/SEEK_HOLE for WOF compressed and dedup files\n\nSince commit c61326967728 (\"fs/ntfs3: implement llseek\nSEEK_DATA/SEEK_HOLE by scanning data runs\"), ntfs_llseek() finds data\nand holes by scanning the runs of the unnamed $DATA attribute.\n\nThis breaks WOF compressed files. Their data is stored in the\nWofCompressedData stream and the unnamed stream is completely sparse,\nso SEEK_DATA returns -ENXIO and the whol",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161609",
-    "ghsa_id": "GHSA-85fh-v7c4-vp63",
+    "timestamp": "2026-12-29T21:32:43Z",
+    "title": "DrayTek VigorAP 805, 905, and 962C running DrayOS5 firmware before 5.1.2 contain an OS command...",
+    "description": "DrayTek VigorAP 805, 905, and 962C running DrayOS5 firmware before 5.1.2 contain an OS command injection vulnerability in the TR-069 settings handler that allows attackers with a web-management session to execute arbitrary commands as root. The handler writes the ACS_Server_URL value into /etc/cwmp.conf through a sed shell command without quoting, and the input validator accepts shell metacharacters in values that begin with http://. Attackers can submit a crafted ACS server URL through operatio",
+    "severity": "high",
+    "cve_id": "CVE-2026-89016",
+    "ghsa_id": "GHSA-gr44-vg2g-rr44",
     "affected_packages": [],
-    "cwes": [],
+    "cwes": [
+      null
+    ],
     "references": [
+      null,
+      null,
+      null,
       null,
       null,
       null,
       null
     ],
     "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161609.",
+      "risk_score": 75,
+      "impact_assessment": "Potential security vulnerability with high severity. CVE: CVE-2026-89016.",
       "affected_industries": [
         "Technology",
         "General"
@@ -485,22 +862,26 @@
         "Apply security patches if available",
         "Monitor for suspicious activity"
       ],
-      "urgency": "medium"
+      "urgency": "high"
     },
-    "risk_score": 50
+    "risk_score": 75
   },
   {
-    "id": "gh-GHSA-v3wg-hg68-8rww",
+    "id": "gh-GHSA-r26m-589f-r3cj",
     "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:44Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nuprobes: Fix 32-bit offset...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nuprobes: Fix 32-bit offset truncation in find_active_uprobe_speculative()\n\nfind_active_uprobe_speculative() computes the probed file offset as:\n\n    offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +\n             (bp_vaddr - vma->vm_start);\n\nThe shift is performed in unsigned long before the cast to loff_t.  On\n32-bit kernels pgoff_t is 32 bits, so mapping offsets at or above 4 GiB\nlose their upper bits.  The speculative l",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161606",
-    "ghsa_id": "GHSA-v3wg-hg68-8rww",
+    "timestamp": "2026-12-29T21:32:43Z",
+    "title": "Onyx before 5.0.0 contains a server-side request forgery vulnerability in the Web Connector that...",
+    "description": "Onyx before 5.0.0 contains a server-side request forgery vulnerability in the Web Connector that allows users with connector management permission to make the server fetch internal resources. The connector validates only the initial crawl URL against its SSRF protection, while the HEAD and PDF download requests in _do_scrape() follow HTTP redirects without re-validating the destination and the Playwright branch navigates to the redirect target before checking it. Attackers can point a connector ",
+    "severity": "medium",
+    "cve_id": "CVE-2026-93350",
+    "ghsa_id": "GHSA-r26m-589f-r3cj",
     "affected_packages": [],
-    "cwes": [],
+    "cwes": [
+      null
+    ],
     "references": [
+      null,
+      null,
       null,
       null,
       null,
@@ -509,211 +890,7 @@
     ],
     "ai_analysis": {
       "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161606.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-9r9c-q8hc-8whg",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:44Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: reject file handles...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: reject file handles with len below the header size\n\nDecoding an overlay file handle whose len is smaller than its header\ncan cause out-of-bounds reads in ->fh_to_dentry() of the layer's fs.\n\nfb->len is the size of the header plus the real fid, and it comes from\nan exported file handle, an xattr or the name of an index entry.\novl_decode_real_fh() subtracts the header from it, so it can't be\nsmaller than the header. But ovl_",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161603",
-    "ghsa_id": "GHSA-9r9c-q8hc-8whg",
-    "affected_packages": [],
-    "cwes": [],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161603.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-x5v4-g6hj-chcx",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:44Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nplatform/loongarch: laptop:...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nplatform/loongarch: laptop: Fix backlight device lifetime on unload\n\nThe driver registers a platform backlight device during module init but\ndiscards the returned pointer. Consequently, the backlight device is\nnever unregistered when the module is removed, leaving its ops callbacks\npointing into the freed module text. After module removal, reading the\nbacklight's actual_brightness attribute can call the stale callback and\ncrash",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161605",
-    "ghsa_id": "GHSA-x5v4-g6hj-chcx",
-    "affected_packages": [],
-    "cwes": [],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161605.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-gf9x-9fv7-877p",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:44Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nwriteback: pin bdi in...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwriteback: pin bdi in inode_switch_wbs_work_fn() for root wb\n\nCommit 31c1d19ead2c (\"writeback: use a per-sb counter to drain inode wb\nswitches at umount\") replaced flush_workqueue(isw_wq) in\ncgroup_writeback_umount() with a per-sb counter drained via\ncgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls\ncgroup_writeback_unpin(sb) before calling wb_put(new_wb), and\ninode_switch_wbs_work_fn() subsequently calls w",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161604",
-    "ghsa_id": "GHSA-gf9x-9fv7-877p",
-    "affected_packages": [],
-    "cwes": [],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161604.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-w7g8-8f9p-4rc7",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:44Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nidpf: ignore Tx timestamp...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nidpf: ignore Tx timestamp replies once removal has started\n\nOn remove, idpf_vc_core_deinit() keeps the virtchnl transaction manager\nup until the vports have been torn down, so mbx_task keeps processing\nreplies while idpf_ptp_release() frees the Tx timestamp trackers. An\nasync VIRTCHNL2_OP_PTP_GET_VPORT_TX_TSTAMP reply handled in that window\nreaches idpf_ptp_get_tx_tstamp_async_handler(), which reads\nvport->tx_tstamp_caps and ta",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161602",
-    "ghsa_id": "GHSA-w7g8-8f9p-4rc7",
-    "affected_packages": [],
-    "cwes": [],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161602.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-85qm-4439-5865",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:43Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: reject irqmap...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: reject irqmap values outside the uirqs array\n\ngrgpio_probe() takes the index of the underlying irq that serves a line\nfrom the irqmap property and stores it in lirq->index, which is used to\nindex priv->uirqs[].  The previous patch made sure that the property is\nlong enough to be read; this one bounds the values themselves.\n\n\tfor (i = 0; i < gc->ngpio; i++) {\n\t\tlirq = &priv->lirqs[i];\n\t\tlirq->index = irqmap[i];\n\n\t\t",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161597",
-    "ghsa_id": "GHSA-85qm-4439-5865",
-    "affected_packages": [],
-    "cwes": [],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161597.",
-      "affected_industries": [
-        "Technology",
-        "General"
-      ],
-      "recommended_actions": [
-        "Review affected systems",
-        "Apply security patches if available",
-        "Monitor for suspicious activity"
-      ],
-      "urgency": "medium"
-    },
-    "risk_score": 50
-  },
-  {
-    "id": "gh-GHSA-7hjq-cmwm-m49m",
-    "source": "GitHub Security",
-    "timestamp": "2026-12-29T12:31:43Z",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: compare the...",
-    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: compare the irqmap size with the number of entries used\n\ngrgpio_probe() reads the irqmap property and checks its length against the\nlines of the chip:\n\n\tirqmap = (s32 *)of_get_property(np, \"irqmap\", &size);\n\tif (irqmap) {\n\t\tif (size < gc->ngpio) {\n\nsize is the length of the property in bytes, while ngpio counts entries,\nand each entry is 32 bit wide.  A property that holds at least one byte\nper line but fewer than",
-    "severity": "unknown",
-    "cve_id": "CVE-2026-161598",
-    "ghsa_id": "GHSA-7hjq-cmwm-m49m",
-    "affected_packages": [],
-    "cwes": [],
-    "references": [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    "ai_analysis": {
-      "risk_score": 50,
-      "impact_assessment": "Potential security vulnerability with unknown severity. CVE: CVE-2026-161598.",
+      "impact_assessment": "Potential security vulnerability with medium severity. CVE: CVE-2026-93350.",
       "affected_industries": [
         "Technology",
         "General"
